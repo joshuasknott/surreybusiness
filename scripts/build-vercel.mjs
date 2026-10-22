@@ -3,13 +3,8 @@ import { cp, mkdir, access } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const society = process.argv[2];
-if (!['ai', 'business', 'neurotech'].includes(society)) {
-  throw new Error('Specify one society: ai, business, or neurotech.');
-}
-
 const root = fileURLToPath(new URL('../', import.meta.url));
-const app = join(root, 'apps', society);
+const app = join(root, 'apps', 'business');
 execFileSync(process.execPath, [join(root, 'node_modules/astro/bin/astro.mjs'), 'build'], {
   cwd: app,
   stdio: 'inherit',
@@ -22,4 +17,4 @@ await access(join(source, 'config.json'));
 const destination = join(root, '.vercel', 'output');
 await mkdir(destination, { recursive: true });
 await cp(source, destination, { recursive: true });
-console.log(`Prepared ${society} for Vercel at .vercel/output`);
+console.log('Prepared Surrey Business for Vercel at .vercel/output');

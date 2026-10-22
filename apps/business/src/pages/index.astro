@@ -2,8 +2,7 @@
 export const prerender = false;
 
 import { getSocietyById } from '@surreysocieties/admin/config';
-import { queryPublicConvex } from '@surreysocieties/admin';
-import { api } from '../../../../convex/_generated/api.js';
+import { committeeListActiveRef, queryPublicConvex } from '@surreysocieties/admin';
 import { Image } from 'astro:assets';
 import { ArrowRight } from 'lucide-astro';
 import Layout from '../layouts/Layout.astro';
@@ -17,7 +16,7 @@ import '../styles/editorial-home.css';
 
 const society = getSocietyById('business')!;
 Astro.response.headers.set("Cache-Control", "public, s-maxage=300, stale-while-revalidate=3600");
-const committee = await queryPublicConvex(api.committee.listActive, { societySlug: 'business' }, []);
+const committee = await queryPublicConvex(committeeListActiveRef, { societySlug: 'business' }, []);
 
 ---
 

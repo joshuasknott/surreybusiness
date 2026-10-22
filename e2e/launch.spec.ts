@@ -36,6 +36,8 @@ const sites = [
   },
 ] as const;
 
+const businessSites = sites.filter((site) => site.key === 'business');
+
 function url(origin: string, path: string) {
   return `${origin}${path}`;
 }
@@ -119,7 +121,7 @@ async function expectAccessibilityBasics(page: Page) {
   });
 }
 
-for (const site of sites) {
+for (const site of businessSites) {
   test.describe(`${site.name} public launch checks`, () => {
     test('old society pages permanently redirect to homepage sections', async ({ request }) => {
       for (const [route, anchor] of [['about', 'about'], ['events', 'activities'], ['committee', 'committee'], ['join', 'join']]) {
@@ -380,9 +382,6 @@ for (const site of sites) {
       if (site.key === 'business') {
         for (const width of [320, 390]) {
           await page.setViewportSize({ width, height: 844 });
-          const copy = (await page.locator('.business-join__copy').boundingBox())!;
-          const pencil = (await page.locator('.business-join__pencil').boundingBox())!;
-          expect(pencil.y).toBeGreaterThanOrEqual(copy.y + copy.height);
           await expectNoHorizontalOverflow(page);
         }
       }

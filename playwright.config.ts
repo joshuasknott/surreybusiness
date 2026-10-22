@@ -18,29 +18,13 @@ export default defineConfig({
   use: {
     trace: 'on-first-retry',
   },
-  webServer: [
-    {
-      command: `npm run dev -w apps/ai -- --host ${previewHost}`,
-      env: webServerEnv,
-      url: `http://${previewHost}:4321`,
-      reuseExistingServer: !isCI,
-      timeout: 120_000,
-    },
-    {
+  webServer: {
       command: `npm run dev -w apps/business -- --host ${previewHost}`,
       env: webServerEnv,
       url: `http://${previewHost}:4322`,
       reuseExistingServer: !isCI,
       timeout: 120_000,
     },
-    {
-      command: `npm run dev -w apps/neurotech -- --host ${previewHost}`,
-      env: webServerEnv,
-      url: `http://${previewHost}:4323`,
-      reuseExistingServer: !isCI,
-      timeout: 120_000,
-    },
-  ],
   projects: [
     {
       name: 'chromium',
