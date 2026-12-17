@@ -1,8 +1,8 @@
-# Surrey Business Society
+# ![Surrey Business — University of Surrey · Business Society](.github/readme-cover.svg)
 
-The public website for Surrey Business Society: [surreybusinesssociety.org](https://surreybusinesssociety.org).
+Find events, meet other founders and explore career workshops at [surreybusinesssociety.org](https://surreybusinesssociety.org). The University of Surrey Business Society site runs on Astro with server rendering on Vercel.
 
-The site helps University of Surrey students discover business events, workshops, networking, enterprise support and practical career skills. It is built with Astro and deployed as a Vercel server-rendered application.
+[Repository layout](#repository-layout) · [Local development](#local-development) · [Configuration](#configuration) · [Checks and build](#checks-and-build)
 
 ## Repository layout
 
