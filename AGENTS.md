@@ -1,6 +1,6 @@
 # Surrey Business Society working guide
 
-This repository owns the Surrey Business Society public site only. Use npm workspaces and `package-lock.json`; use Node.js 22.12 or newer.
+This repository owns the Surrey Business Society public site only. Use npm workspaces and `package-lock.json`; use Node.js 22.23.4 or newer.
 
 ## Commands
 
