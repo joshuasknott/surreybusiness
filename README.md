@@ -18,7 +18,7 @@ The Business site consumes public committee data and public assistant context fr
 
 ## Local development
 
-Use Node.js 22.12 or newer.
+Use Node.js 22.23.4 or newer.
 
 ```sh
 npm ci
