@@ -27,13 +27,11 @@
     "astro": {
       "esbuild": "0.28.1"
     },
-    "vite": {
-      ".": "^7.3.2",
-      "esbuild": "0.28.1"
-    }
+    "vite@7": "^7.3.8",
+    "vite@8": "^8.4.4"
   },
   "dependencies": {
-    "convex": "^1.37.0"
+    "convex": "^1.51.2"
   },
   "devDependencies": {
     "@edge-runtime/vm": "^5.0.0",
