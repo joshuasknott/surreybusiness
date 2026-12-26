@@ -571,6 +571,16 @@ for (const site of businessSites) {
     }
 
     if (site.key === 'business') {
+      for (const width of [390, 1440]) {
+        test(`/events lands on the first activity at ${width}px`, async ({ page }) => {
+          await page.setViewportSize({ width, height: 844 });
+          await page.goto(url(site.origin, '/events'));
+          await expect(page).toHaveURL(`${site.origin}/#activities`);
+          await expect(page.getByRole('heading', { name: 'Careers', exact: true })).toBeInViewport();
+          await expect(page.getByRole('link', { name: /Careers events on Instagram/ })).toBeInViewport();
+        });
+      }
+
       test('homepage content is visible without scroll-reveal timing', async ({ page }) => {
         await page.goto(site.origin, { waitUntil: 'domcontentloaded' });
         const hiddenContent = await page.locator('.business-reveal').evaluateAll((elements) =>
