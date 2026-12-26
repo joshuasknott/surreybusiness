@@ -16,7 +16,7 @@
     "@surreysocieties/ui": "*",
     "@tailwindcss/vite": "^4.2.4",
     "astro": "^7.2.2",
-    "convex": "^1.37.0",
+    "convex": "^1.51.2",
     "lucide-astro": "^0.556.0",
     "sharp": "^0.35.3",
     "tailwindcss": "^4.2.4"
